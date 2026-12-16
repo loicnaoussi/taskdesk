@@ -74,3 +74,7 @@ test('German: exact texts, templates and translated parts', () => {
     'Claude Code kann das Modell gemma4:e4b nicht mit Claude ausführen: Claude führt nur Claude-Modelle aus. Wähle ein Claude-Modell oder dasselbe Modell bei Ollama: ⌘⇧M (⌘K → Modell…).',
   );
 });
+
+test('French has no server table yet: server texts stay English, never German', () => {
+  for (const key of ['Done', 'Working']) assert.equal(serverTextIn('fr', key), key);
+});

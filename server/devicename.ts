@@ -6,7 +6,7 @@
 // MeshNode.hostname). Two devices with the same label are numbered like macOS does: "Alex's iPhone 17", "Alex's iPhone 17 (2)".
 // Computed when read, never stored; matching (sameComputer, placeOfDevice) keeps using the raw names.
 import { cleanName, getPerson, isMultiplayer } from './people.ts';
-import { NOT_A_NAME, possessive } from './servername.ts';
+import { NOT_A_NAME, ofFr, possessive } from './servername.ts';
 import { getSettings, type Language } from './settings.ts';
 
 /** The hardware model of an iPhone (uname's machine, "iPhone18,3") as Apple sells it. Unknown ones are "iPhone". */
@@ -35,6 +35,7 @@ const MACS: [RegExp, string][] = [
 const WORDS: Record<Language, { computer: string; windows: string; linux: string; android: string; iphone: string; ipad: string; your: string }> = {
   en: { computer: 'computer', windows: 'Windows PC', linux: 'Linux computer', android: 'Android phone', iphone: 'iPhone', ipad: 'iPad', your: 'Your' },
   de: { computer: 'Computer', windows: 'Windows-PC', linux: 'Linux-Computer', android: 'Android-Handy', iphone: 'iPhone', ipad: 'iPad', your: 'Dein' },
+  fr: { computer: 'ordinateur', windows: 'PC Windows', linux: 'ordinateur Linux', android: 'téléphone Android', iphone: 'iPhone', ipad: 'iPad', your: 'Votre' },
 };
 
 /** "pixel-7-pro" → "Pixel 7 Pro", "sm-s918b" → "SM S918B": words with digits and short ones in capitals. */
@@ -80,10 +81,10 @@ export function personName(person: string | null): string | null {
   return clean && !NOT_A_NAME.has(clean.toLowerCase()) ? clean : null;
 }
 
-/** "Alex's MacBook Pro" / "Alex' MacBook Pro"; "Your MacBook Pro" / "Dein MacBook Pro" without a name. Pure. */
+/** "Alex's MacBook Pro" / "Alex' MacBook Pro" / "MacBook Pro d’Alex"; "Your", "Dein", "Votre MacBook Pro" without a name. Pure. */
 export function deviceLabel(d: DeviceHint, owner: string | null, lang: Language = 'en'): string {
   const model = deviceModel(d, lang);
-  if (owner) return `${possessive(owner, lang)} ${model}`;
+  if (owner) return lang === 'fr' ? `${model} ${ofFr(owner)}` : `${possessive(owner, lang)} ${model}`;
   return `${(WORDS[lang] ?? WORDS.en).your} ${model}`;
 }
 

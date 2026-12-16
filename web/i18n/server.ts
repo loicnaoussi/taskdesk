@@ -9,7 +9,7 @@
 import { DE } from './de.ts';
 import { DE_SERVER } from './de/server.ts';
 
-type Lang = 'en' | 'de';
+type Lang = 'en' | 'de' | 'fr';
 
 /** The placeholders whose value is itself a server text (or a list of them, "a, b"), translated again. A place can be
  *  the server's default name ("Alex's server", server/servername.ts). */
@@ -79,9 +79,9 @@ function translateIn(dict: Record<string, string>, s: string, depth: number, nes
   return null;
 }
 
-/** A server text in `lang`: German from the table, else the text as it came. */
+/** A server text in `lang`: German from the table, else the text as it came (English and French for now). */
 export function serverTextIn(lang: Lang, s: string): string {
-  if (lang === 'en' || !s) return s;
+  if (lang !== 'de' || !s) return s;
   const hit = cache.get(s);
   if (hit !== undefined) return hit;
   const out = translateIn(DE_SERVER, s, 0, false) ?? s;
